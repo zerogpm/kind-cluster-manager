@@ -6,7 +6,7 @@ def run_command(cmd, description):
     """Run shell command and print output"""
     print(f"\n{description}...")
     try:
-        result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
+        result = subprocess.run(cmd, shell=True, capture_output=True, text=True, encoding='utf-8', errors='replace')
         print(result.stdout)
         if result.stderr:
             print(result.stderr)
